@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Made Romeo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 20px 40px 20px;
+    color: #ffffff;
+    padding-bottom: 80px;
+}
+
+/* Navbar Responsif */
+.navbar {
+    position: fixed;
+    top: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+.navbar a:hover { opacity: 1; }
+
+/* Card Utama */
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.profile-section { flex: 1; min-width: 280px; text-align: center; }
+.profile-img { width: 150px; height: 150px; border-radius: 50%; border: 4px solid #4ecca3; margin-bottom: 20px; object-fit: cover; }
+h1 { font-size: 1.8rem; margin-bottom: 5px; }
+.subtitle { opacity: 0.5; font-size: 0.9rem; margin-bottom: 25px; }
+
+.detail-section { flex: 1.5; min-width: 280px; }
+.info-box { background: rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 20px; margin-bottom: 20px; border-left: 5px solid #4ecca3; }
+.label { font-size: 0.7rem; color: #4ecca3; text-transform: uppercase; font-weight: 600; }
+
+/* Map Section: Warna Default */
+.map-section { width: 100%; height: 200px; border-radius: 20px; overflow: hidden; position: relative; border: 1px solid rgba(255, 255, 255, 0.1); }
+.map-section iframe { 
+    width: 100%; 
+    height: 100%; 
+    border: none; 
+    /* Filter Dihapus agar warna default putih/normal sesuai permintaan */
+}
+
+.maps-tag { position: absolute; top: 10px; left: 10px; background: #4ecca3; color: #1a1a2e; padding: 4px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 700; z-index: 5; }
+
+/* Button */
+.btn-contact { display: inline-block; padding: 12px 30px; background: #4ecca3; color: #1a1a2e; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 0.85rem; transition: 0.3s; }
+.btn-contact:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(78, 204, 163, 0.3); }
+
+/* Footer Styling */
+.main-footer {
+    margin-top: 30px;
+    text-align: center;
+    opacity: 0.5;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    body { padding-top: 100px; }
+    .card { padding: 25px; flex-direction: column; }
+    .navbar { 
+        width: 85%; 
+        justify-content: center; 
+        gap: 10px; 
+        flex-wrap: wrap;
+        border-radius: 20px;
+    }
+    .navbar a { font-size: 0.7rem; }
+    .profile-img { width: 120px; height: 120px; }
+    h1 { font-size: 1.5rem; }
+    .map-section { height: 180px; }
+}
+.footer-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Efek Glassmorphism agar senada dengan Navbar */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    text-align: center;
+    z-index: 2000; /* Agar selalu di atas konten lain */
+}
+
+.footer-fixed p {
+    color: #ffffff;
+    opacity: 0.8;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+    .footer-fixed {
+        padding: 12px 0;
+    }
+    .footer-fixed p {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+    /* Tambah ruang bawah di HP */
+    body {
+        padding-bottom: 70px;
+    }
+}
+</style>
+<body>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="pendidikan.html">Pendidikan</a>
+        <a href="skil.html">Skills</a>
+        <a href="layout.html">Layout</a>
+        <a href="form.html">Form</a>
+        <a href="kalkulator.html">Calculator</a>
+    </nav>
+
+    <main class="card">
+        <section class="profile-section">
+            <img src="Romiii.jpeg" alt="Made Romeo" class="profile-img">
+            <h1>Made Romeo</h1>
+            <p class="subtitle">Informatics Student (NIM: 2413231023)</p>
+            <a href="#" class="btn-contact">Hubungi Saya</a>
+        </section>
+
+        <aside class="detail-section">
+            <article class="info-box">
+                <span class="label">Alamat</span>
+                <p class="value">Denpasar Utara, Bali</p>
+            </article>
+
+            <section class="map-section">
+                <span class="maps-tag">Maps ↗</span>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126251.64415518285!2d115.14352706317424!3d-8.657597514309328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23f03b53380b5%3A0xf639a039b0086c8!2sDenpasar%20Utara%2C%20Kota%20Denpasar%2C%20Bali!5e0!3m2!1sid!2sid!4v1710000000000" loading="lazy"></iframe>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="footer-fixed">
+        <p>Made Romeo © 2026 | NIM 2413231023</p>
+    </footer>
+
+</body>
+</html>

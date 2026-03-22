@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout Profile - Made Romeo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS GABUNGAN LANGSUNG */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px 80px 20px;
+            color: #ffffff;
+        }
+
+        /* Navigasi */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: flex;
+            gap: 20px;
+            z-index: 2000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.85rem;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover { opacity: 1; color: #4ecca3; }
+
+        /* Card Lebar berbasis Tabel */
+        .card-large {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 950px; /* Diperlebar agar tidak kosong sampingnya */
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* Header Tabel */
+        .table-header {
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sidebar (Kolom Kiri) */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+        }
+
+        .sidebar-link {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(78, 204, 163, 0.1);
+            color: #4ecca3;
+            opacity: 1;
+            padding-left: 20px;
+        }
+
+        /* Footer Fixed */
+        .footer-fixed {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .footer-fixed p { 
+            color: #ffffff; 
+            opacity: 0.7; 
+            font-size: 0.8rem; 
+            letter-spacing: 1.5px; 
+            text-transform: uppercase; 
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { width: 90%; flex-wrap: wrap; justify-content: center; }
+            .sidebar { display: none; } /* Sidebar disembunyikan di HP agar tidak sempit */
+            .main-content { width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="pendidikan.html">Pendidikan</a>
+        <a href="skil.html">Skills</a>
+        <a href="layout.html">Layout</a>
+        <a href="form.html">Form</a>
+        <a href="kalkulator.html">Calculator</a>
+    </nav>
+
+    <main class="card-large">
+        <table>
+            <tr class="table-header">
+                <td colspan="2" style="padding: 30px;">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <img src="Romiii.jpeg" alt="Made Romeo" style="width: 60px; height: 60px; border-radius: 50%; border: 3px solid #4ecca3; object-fit: cover;">
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.5rem;">Made Romeo</h3>
+                            <p style="margin: 0; font-size: 0.85rem; opacity: 0.6;">NIM: 2413231023</p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="sidebar" style="width: 30%; vertical-align: top;">
+                    <h4 style="margin-bottom: 20px; color: #4ecca3; font-size: 0.9rem; text-transform: uppercase;">Menu Navigasi</h4>
+                    <a href="pendidikan.html" class="sidebar-link">• Riwayat Pendidikan</a>
+                    <a href="skil.html" class="sidebar-link">• Keahlian Teknis</a>
+                    <a href="index.html" class="sidebar-link">• Kontak & Lokasi</a>
+                </td>
+
+                <td class="main-content" style="width: 70%; vertical-align: top; padding: 40px;">
+                    <h3 style="color: #4ecca3; margin-bottom: 20px;">Selamat Datang di Profil Saya</h3>
+                    <p style="font-size: 1rem; opacity: 0.8; line-height: 1.8; margin-bottom: 20px;">
+                        Halo! Saya <strong>Made Romeo</strong>, mahasiswa Informatika dari Universitas Hindu Negeri I Gusti Bagus Sugriwa Denpasar. 
+                        Halaman ini didesain menggunakan struktur tabel klasik namun tetap dibalut dengan gaya modern.
+                    </p>
+                    <p style="font-size: 1rem; opacity: 0.8; line-height: 1.8;">
+                        Fokus saya adalah pengembangan web dan sistem informasi. Silakan jelajahi menu di samping atau melalui navigasi di atas untuk mengenal saya lebih jauh.
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <footer class="footer-fixed">
+        <p>Made Romeo © 2026 | NIM 2413231023</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Made Romeo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS GABUNGAN LANGSUNG */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px 80px 20px;
+            color: #ffffff;
+        }
+
+        /* Navigasi */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: flex;
+            gap: 20px;
+            z-index: 2000;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.85rem;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover { opacity: 1; }
+
+        /* Card Lebar (Sesuai Index) */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            width: 100%;
+            max-width: 900px; /* Diperlebar agar tidak kosong sampingnya */
+            padding: 50px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 { font-size: 2rem; color: #4ecca3; margin-bottom: 10px; text-align: center; }
+        .subtitle { opacity: 0.5; margin-bottom: 35px; text-align: center; letter-spacing: 1px; }
+
+        /* Info Box untuk List Skill */
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 5px solid #4ecca3;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-list li {
+            font-size: 1.1rem;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li::before {
+            content: "✦";
+            color: #4ecca3;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        /* Footer Fixed */
+        .footer-fixed {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .footer-fixed p { 
+            color: #ffffff; 
+            opacity: 0.7; 
+            font-size: 0.8rem; 
+            letter-spacing: 1.5px; 
+            text-transform: uppercase; 
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card { padding: 30px; }
+            .skill-list { grid-template-columns: 1fr; }
+            .navbar { width: 90%; flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="pendidikan.html">Pendidikan</a>
+        <a href="skil.html">Skills</a>
+        <a href="layout.html">Layout</a>
+        <a href="form.html">Form</a>
+        <a href="kalkulator.html">Calculator</a>
+    </nav>
+
+    <main class="card">
+        <header>
+            <h2>Technical Skills</h2>
+            <p class="subtitle">Keahlian Bidang Informatika & Lainnya</p>
+        </header>
+        
+        <article class="info-box">
+            <ul class="skill-list">
+                <li>phyton<small style="opacity: 0.5; margin-left: 5px;"></small></li>
+                <li>Web Development (HTML/CSS/JS)</li>
+                <li>PHP & SQL Database</li>
+                <li>Edit Foto Jedag Jedug di Capcut</li>
+                <li>System Design (DFD/ERD)</li>
+                <li>Rank Immortal 151</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="footer-fixed">
+        <p>Made Romeo © 2026 | NIM 2413231023</p>
+    </footer>
+</body>
+</html>
